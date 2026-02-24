@@ -17,10 +17,34 @@ public class SandboxManager : MonoBehaviour
 
     readonly List<Charge> charges = new List<Charge>();
     Camera cam;
+    public int ChargeCount => charges.Count;
 
     // Dragging
     Charge dragging;
     Vector3 dragOffsetWorld;
+
+    public void SetModePositive() => placeMode = +1;
+    public void SetModeNegative() => placeMode = -1;
+
+    public bool HasPositive()
+    {
+        for (int i = 0; i < charges.Count; i++) if (charges[i] != null && charges[i].q > 0) return true;
+        return false;
+    }
+
+    public bool HasNegative()
+    {
+        for (int i = 0; i < charges.Count; i++) if (charges[i] != null && charges[i].q < 0) return true;
+        return false;
+    }
+
+
+    public void ResetSandbox()
+    {
+        for (int i = charges.Count - 1; i >= 0; i--)
+            if (charges[i] != null) Destroy(charges[i].gameObject);
+        charges.Clear();
+    }
 
     void Start()
     {
@@ -46,10 +70,7 @@ public class SandboxManager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.R))
         {
-            // reset
-            for (int i = charges.Count - 1; i >= 0; i--)
-                if (charges[i] != null) Destroy(charges[i].gameObject);
-            charges.Clear();
+            ResetSandbox();
         }
     }
 
